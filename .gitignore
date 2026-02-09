@@ -1,0 +1,49 @@
+# 用户配置文件（不提交到仓库）
+autoroco_config.json
+
+# Python缓存文件和编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+venv/
+env/
+.venv/
+
+# IDE和编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件和缓存
+tmp/
+temp/
+.cache/
+
+# Python打包文件
+dist/
+build/
+*.egg-info/
+
+# 其他临时文件
+*.bak
+*.tmp
+*.temp
+
+# 注意：fig目录包含UI图像，这些图像是通用的，所以应该提交到仓库
+# fig/  # 不要忽略这个目录
+
+# 但是要忽略每个用户自己添加的特殊图片
+fig/**/user_*.*
+fig/**/local_*.*
