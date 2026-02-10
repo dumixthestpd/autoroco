@@ -2,7 +2,7 @@
 
 ## 概述
 
-autoroco 是一个基于 pyautogui 的 Windows 工具，方便洛克王国童心智能辅助程序的使用。
+autoroco 是一个基于 pyautogui 的轻量级 Windows 工具，方便洛克王国童心智能辅助程序的使用。
 
 README 25% 是人机写的。
 
@@ -17,6 +17,7 @@ by dumix
   - PyAutoGUI (`pip install pyautogui`)
   - opencv-python (`pip install opencv-python`)
 - 洛克王国童心智能辅助
+- 一个开启了自动登录的QQ电脑客户端
 
 ## 快速开始
 
@@ -27,10 +28,12 @@ by dumix
    2. 安装的最后一步（安装完成时），注意勾选“Add Python to PATH”
    3. 若已经安装 Python 但未添加环境变量到 PATH，参考 https://blog.csdn.net/janechel/article/details/134457443 进行添加
 2. 安装必要 Python 包，可以通过以下方式（失败请检查环境变量配置）：
-   1. 自行使用 Windows CMD ，输入：
+   1. 在根目录下运行 CMD :
+      1. `pip install -r requirements.txt`
+   2. 自行使用 Windows CMD ：
       1. `pip install pyautogui`
       2. `pip install opencv-python`
-   2. 运行 `install_autoroco.bat`
+   3. 运行 `install_autoroco.bat`
 
 ### 配置
 
@@ -65,6 +68,11 @@ by dumix
 #### 其他
 
 1. 你的对应账号的QQ必须设置**自动登录**
+2. 在所有配置完成之后，如果没有其他需求。只需要保留程序的以下部分就仍可运行：
+   1. autoroco.py
+   2. autoroco_config.json
+   3. fig目录下的全部图片
+   4. run_autoroco.bat （如果你需要开机计划/更方便地启动）
 
 ## 文件结构
 
@@ -75,7 +83,8 @@ autoroco/
 ├── install_autoroco.bat    # 安装脚本
 ├── autoroco_config.json    # 配置文件（首次运行生成）
 ├── autoroco_config.example.json  # 配置示例文件
-├── .gitignore              # Git忽略文件
+├── requirements.txt
+├── .gitignore
 ├── fig/                    # 图片资源目录（需要手动创建）
 │   ├── main/              # 主程序界面图片
 │   └── qq/                # QQ相关界面图片
@@ -133,11 +142,22 @@ autoroco 都做了什么：
 
 ## 故障排除
 
-### 常见问题
+### 讨论
 
-1. **图片识别失败**
-   - 确保图片分辨率与实际屏幕一致，可尝试重新截取屏幕并替换掉程序未能识别的按钮图像（参考fig文件夹中的内容）
-   - 调整识别时的 `confidence` 参数（多数默认为0.95）
+#### 联系
+想联系我/讨论问题/做出贡献？加Q群 722410434
+
+
+#### Q&A
+1. **图片识别失败** （应该发生的点击没有成功发生/点击的按钮错误）
+   - 确保图片分辨率与实际屏幕是对应的，可尝试重新截取屏幕并替换掉程序未能识别的按钮图像（参考fig文件夹中的内容）
+     - 通常而言辅助的程序UI图像不需要改变。童心的窗口大小似乎是固定的。
+   - 调整识别时的 `confidence` 参数（多数默认为0.95）。经验之谈如下：
+     - 对于一部分大小较小的按钮（比如辅助右上角“游戏”），`confidence>0.9` 比较合适，否则很容易点击到其他按钮
+     - 对于QQ界面，如果会出现小红点（不能是大范围的红点提示），`0.7<confidence<0.8` 比较合适，如果暗色界面与其他混淆，提高这个值。
+
+
+
 
 
 ## 声明
